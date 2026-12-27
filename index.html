@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diya Keeper: The Festival of Lights</title>
+<link rel="icon" href="assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="game">
+ <header>
+  <span id="hud">Diya Keeper</span>
+  <span class="ctl">
+   <button id="mute" aria-pressed="false">Sound on</button>
+   <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Volume">
+   <button data-act="pause">Pause</button>
+  </span>
+ </header>
+ <div id="stage">
+  <canvas id="c" width="960" height="600" aria-label="Game field"></canvas>
+  <section class="screen on" id="menu">
+   <h1>Diya Keeper<small>The Festival of Lights</small></h1>
+   <p>A strange wind is sweeping the mohalla. Keep every flame alive until the aarti.</p>
+   <button data-act="start">Light the first diya</button>
+   <button data-act="help">How to play</button>
+   <p id="best"></p>
+  </section>
+  <section class="screen" id="help">
+   <h2>How to play</h2>
+   <ul>
+    <li><b>Watch the arrows.</b> They warn which lane the wind will hit, and from which side.</li>
+    <li><b>1 Cover:</b> a clay lamp-shade stops wind and spirits. Click again to lift it. A covered flame slowly runs out of air.</li>
+    <li><b>2 Oil:</b> refills a diya. Dry wicks die. Oil is limited.</li>
+    <li><b>3 Pass flame:</b> relights a dark diya from a lit neighbour.</li>
+    <li><b>Pillars</b> shelter the diya just downwind of them.</li>
+    <li><b>Wind spirits</b> drift in from level 2. Click twice to scatter one.</li>
+    <li>Keys: 1–3 tool, arrows choose a diya, Space use, P pause, M mute, R restart.</li>
+    <li>Finish with half the diyas lit. Save all of them for 1000 bonus.</li>
+   </ul>
+   <button data-act="menu">Back</button>
+  </section>
+  <section class="screen" id="pause">
+   <h2>Paused</h2>
+   <button data-act="pause">Resume</button><button data-act="restart">Restart level</button><button data-act="menu">Main menu</button>
+  </section>
+  <section class="screen" id="done">
+   <h2 id="dTitle"></h2><p id="dText"></p>
+   <button data-act="next" id="nextBtn">Next lane of lights</button><button data-act="restart">Replay level</button><button data-act="menu">Main menu</button>
+  </section>
+  <section class="screen" id="over">
+   <h2>The lane went dark</h2><p id="oText"></p>
+   <button data-act="restart">Try again</button><button data-act="menu">Main menu</button>
+  </section>
+ </div>
+ <nav id="tools">
+  <button data-tool="0" class="sel">1 Cover <b id="nC"></b></button>
+  <button data-tool="1">2 Oil <b id="nO"></b></button>
+  <button data-tool="2">3 Pass flame</button>
+ </nav>
+</main>
+<script src="js/game.js"></script>
+</body>
+</html>
